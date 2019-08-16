@@ -99,8 +99,28 @@ function getResults(callback) {
   })
 }
 ```
-...Well that got ugly fast. So is there a better way to handle asynchronous operations?
+
+...Well that got ugly fast. This phenomenon of escalating indentation and unreadability of nested callbacks is often called *callback hell* and it can be the source of many bugs since it becomes easy to lose scope of what you're doing.
+
+So... is there a better way to handle asynchronous operations?
 
 ## Yes there is! Introducing: Promises
 
+Promises were introduced in ECMAScript 2015 (Or ES6) but existed way before as part of some libraries that sought to reduce this callback hell problem.
+
+Promises provide a clean and readable way of describing asynchronous operations in a way that *appears* as if they were synchronous (but they aren't). They are basically a representation of an expected value (hence the name promise, because they *promise* to return a value at some point in time), that provide ways of accessing that value once it is ready.
+
+The basic operators of a Promise are two: `.then()` and `.catch()`. `.then()` is what will return us the expected value, and `.catch()` is what will handle errors (hence saving us from some of the confusion of error handling in the middle of our callback waterfall).
+
+Let's assume that our previous `service.getUserById()` was implemented as a Promise, then its usage would be as follows: 
+
+```javascript
+getUserById(id)
+.then(function(user) {
+  return user
+})
+.catch(function(error) {
+  return null
+})
+```
 
