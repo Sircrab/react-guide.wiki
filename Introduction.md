@@ -9,3 +9,7 @@ I hope you find the contents of this wiki useful in your endeavors and if you ha
 ## What this guide covers
 
 The contents of this wiki are mostly related to Javascript, React (and React Native), Redux and tools or libraries related to them. The idea is to expose certain functionalities and principles that would be useful for someone who wants to start using these libraries/languages.
+
+## What this guide *doesn't* cover
+
+This wiki will not teach you how to program in Javascript from zero, since there are many other resources out there that are much better suited for these needs. It also won't teach you every single detail of implementation of React or Redux since there exists official documentation for these libraries and I'm definitely not an expert who is capable of explaining all of the intricacies of how Redux or React works under the hood.
