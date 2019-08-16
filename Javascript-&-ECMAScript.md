@@ -12,3 +12,95 @@ There exists different versions of ECMAScript, in fact a new version comes out e
 
 For the purposes of this guide, we will explore some interesting features that've appeared since ES7 and onwards, that are particularly useful in ES7.
 
+## Dealing with Asynchrony: Callbacks
+
+So most instructions we use when programming in any language tend to be synchronous, that is:
+1. Instructions are executed one after the other
+2. By the time one instruction has started, the previous one has already finished
+
+But it is a fact of life that not all instructions follow these rules, we call these group of instructions asynchronous and they can be the source of a headache if not handled correctly. Since these asynchronous instructions often (if not always) do not follow the second rule described above they can be generate unexpected errors and can be difficult to debug.
+
+For example, let's suppose we want to fetch some user information from a remote database by `id` and return the `name` of that user. If we were to treat this asynchronous operation as synchronous...
+
+```javascript
+function getNameById(id) {
+  let user = services.getUserById(id)
+  if user != null {
+    return user.name
+  }
+  return ""
+}
+```
+
+... We'd quickly find that our `getNameById` function always returns the empty string `""` (since it is nearly impossible that the instruction returns a result by the time the new instruction has finished). Fortunately, most libraries provide a way to solve this problem: A callback!. What is a callback? A callback is a function that is *called back* when the asynchronous instruction has finished executing (hence the name). The function is usually accepted as an argument of the asynchronous instruction (thanks to the fact that in Javascript/ES functions are first-class citizens) and can be defined in the very same place where they'll be used (or not).
+
+An example of this function with a call would be the following:
+
+```javascript
+function getNameById(id, callback) {
+  service.getUserById(id, function(user) {
+    callback(user.name)
+  })
+}
+```
+
+This time, the function `getNameById` does not directly return the name of the user, but instead it accepts a callback, in which the name will be passed as an argument. Which is ok! Since this function contains an asynchronous operation it too will become asynchronous (and thus needs a callback). Notice how the callback for `service.getUserById` was defined in line with a function.
+
+But what if an error occurs? It could happen that an user is not found or that we don't have an internet connection, in these cases we need to handle such errors or pass them up via the callback.
+
+```javascript
+function getNameById(id, callback) {
+  service.getUserById(id, function(err, user) {
+    if err != null {
+      callback(user.name)
+    } else {
+      callback("")
+    }
+  })
+}
+```
+
+So far there isn't much wrong with this method of handling asynchronous operations, but it has its own problems. Let's imagine another case in which we need to gather 3 pieces of information from different remote servers and that each piece is needed for the following request, so if the 3 different services were called A, B and C. It'd go: `A => B => C => result`. Let's see how that looks with callbacks.
+
+``` javascript
+function getResults(callback) {
+  service.serverA(function(dataFromA) {
+    service.serverB(dataFromA, function(dataFromB) {
+      service.serverC(dataFromB, function(dataFromC) {
+        callback(dataFromC)
+      })
+    })
+  })
+}
+```
+
+It grew quite a bit, and now if we add some error handling...
+
+``` javascript
+function getResults(callback) {
+  service.serverA(function(err, dataFromA) {
+    if err != null {
+      service.serverB(dataFromA, function(err, dataFromB) {
+        if err != null {
+          service.serverC(dataFromC, function(err, dataFromC) {
+            if err != null {
+              callback(dataFromC)
+            } else {
+              callback(null)
+            }
+          })
+        } else {
+          callback(null)
+        }
+      })
+    } else {
+      callback(null)
+    }
+  })
+}
+```
+...Well that got ugly fast. So is there a better way to handle asynchronous operations?
+
+## Yes there is! Introducing: Promises
+
+
