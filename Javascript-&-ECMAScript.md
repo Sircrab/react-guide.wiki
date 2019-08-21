@@ -228,7 +228,59 @@ let a = [1,2,3]
 b = a.filter( x => x > 2)
 console.log(b) // Prints [3]
 ```
- 
+
+#### `reduce`
+
+`reduce` is a method which takes an existing array, and generates a single result from a *reducer function*.
+A reducer function is a function that takes 2 parameters: an accumulator and an element from the array. The accumulator persists between the subsequent calls of the reducer function while the element changes as the function is applied to every element of the array. The accumulator will always be the first parameter of your function and the returned value of the function will become its accumulator in the next call.
+
+This method is useful for operations which require taking a piece out of every element in an array or list and arriving to a single result (even if that result is something like an object).
+
+```javascript
+let a = [1, 2, 3]
+b = a.reduce((accum, element) => accum + element)
+console.log(b) // Prints 6
+
+// The execution of the reducer function is as follows:
+// 1st element: accum=0, element=1, result => 1
+// 2nd element: accum=1, element=2, result => 3
+// 3rd element: accum=3, element=3, result => 6
+```
+#### `every`
+
+`every` is a method that takes an existing array, receives a *test function* as a parameter and outputs a single boolean value. The test value is a function that should return a boolean and is applied to **every** single element of the array, if the result of the test function is `true` for every single element, then `every` returns `true`. Otherwise it returns `false`.
+
+```javascript
+let a = [1, 2, 3]
+b = a.every(x => x < 6)
+console.log(b) //Prints true, since every single value is less than 6
+```
+
+#### `some`
+
+`some` is very similar to `every`, it too expects a test function and returns a boolean value, however some return `true` is the test function returns `true` for **some** element of the array, otherwise it returns `false`.
+
+```javascript
+let a = [1, 2 ,3]
+b = a.some(x => x%2 == 0)
+console.log(b) //Prints true, since the element '2' in the array return true for the test function (is pair). 
+```
+
+#### `forEach`
+
+Finally there is the `forEach` method, which takes an existing array and expects a function as a parameter. This function is then applied to every single element of the array. The function provided must receive a single parameter which will be the element over which the function will be applied, but can receive 2 additional, optional parameters which are the current index of the element and a reference to the array where `forEach` is being applied.
+
+```javascript
+let a = [1, 2, 3]
+a.forEach((elem, index, arr) => {
+  console.log(elem, index)
+})
+// Prints (1,0) (2,1) and (3,2) 
+```
+
+### Operators
+
+
 
 ## Dealing with Asynchrony: Callbacks
 
