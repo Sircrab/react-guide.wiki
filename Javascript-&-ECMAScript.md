@@ -12,6 +12,121 @@ There exists different versions of ECMAScript, in fact a new version comes out e
 
 For the purposes of this guide, we will explore some interesting features that've appeared since ES7 and onwards, that are particularly useful in ES7.
 
+## Some useful ECMAScript additions
+### var, let and const
+
+Previous iterations of Javascript (before ES2015) used the keyword `var` for all declarations of variables. although `var` works perfectly fine for this purpose it has a few properties which are important to understand to avoid possible bugs. 
+
+To understand the properties of `var` it is first important to define *Scope*. Scope is simply a way to refer to the "context" of a certain piece of source code, variables are always defined within a certain context (or scope) in which they exist, can be used and ,in general, makes sense to have them there. Scopes are generally defined by blocks of code (which we usually mark with `{` and `}`) which is referred to as the *lexical scope*.
+
+Variables defined with `var` can have 2 possible scopes. a *Global scope*, that is a scope which is always accessible and always available. In other words, a variable which can be accessed and modified from anywhere.
+The other type of scope is a `*Function scope*, when a variable is declared with `var` inside a function it acquires this scope. These kinds of variables can be accessed from within the code block that defines the function, but not outside from it.
+
+Global scope example:
+```javascript
+{
+  var aVariable = 7
+}
+
+console.log(aVariable)
+//Prints 7, since aVariable is Globally Scoped and accessible outside its block
+```
+
+Function scope example:
+```javascript
+function foo(){
+  var aVariable = 8
+}
+
+console.log(aVariable)
+//Prints a variable not defined error since aVariable is in function scope.
+```
+
+While variables declared with `var` don't cause too many troubles when functionally scoped, they can be a source of errors if globally scoped, since they are exposed to the rest of your code to be accessed or modified.
+
+```javascript
+var aVariable = 10
+{
+  var aVariable = 2
+}
+console.log(aVariable) //Prints 2
+```
+
+In order to avoid such behavior, ES2015 introduced 2 new keywords to declare variables: `let` and `const`.
+
+`let` allows you to declare variables that are *locally scoped*, that is: they only exist within the block of code in which they were declared (and all scopes within it).
+
+```javascript
+{
+  let a = 7
+  {
+    console.log(a)
+    //Prints 7
+  }
+}
+console.log(a)
+//Prints undefined variable
+```
+
+Notice that since functions are declared within a code block, variables declared with `let` inside a function's definition are also *functionally scoped* (because their local scope is the function's code block).
+
+A variable can be completely redeclared `var`, this means that you within the same scope, you can do things like this.
+
+```javascript
+function foo(){
+  var aVariable = 3
+  console.log(aVariable) //Prints 3
+  var aVariable = 5 //Redeclaring the same variable, allowed with var
+  console.log(aVariable) //Prints 5
+}
+```
+
+`let` instead, ensures that within the same scope, variables cannot be redeclared, which is safer.
+
+```javascript
+function bar(){
+  let aVariable = 3
+  console.log(aVariable) //Prints 3
+  let aVariable = 5 //Throws error since aVariable is already declared within this scope.
+  aVariable = 5 //Reassignment, this is OK
+}
+```
+
+`const` works pretty much the same as `let` in terms of scopes, variables declared with `const` are *locally scoped* and cannot be redeclared within the same scope. But additionally, a variable declared with `const` cannot be reassigned. This essentially allows you to declare things such as constants in Javascript with a guarantee that they will never be modified.
+
+```javascript
+{
+  const a = 3
+  a = 4 // Error, cannot reassign const
+  const a = 4 // Error, cannot redeclare const
+  console.log(a) // Prints 3
+}
+console.log(a) // Error, variable a undeclared
+```
+
+Variables declared with `const` must also be immediately assigned.
+
+```javascript
+const a 
+a = 3
+// This produces an error since you cannot declare const without assigning
+```
+
+It is important to note that while `const` variables cannot be reassigned, this doesn't mean that the variable itself is immutable. For example, you can modify the properties of an object declared with const just as any other variable.
+
+```javascript
+const obj = {
+  'name': 'John',
+  'number': 123
+}
+console.log(obj.name) // Prints John
+obj.name = "Jeff"
+console.log(obj.name) // Prints Jeff
+```
+
+As a rule of thumb, unless you have a very good reason to, you should always avoid using `var` to declare your variables. Everything you declare should initially be a `const` and if you find the need to modify it, then change that to a `let`. This will ensure that only things that require a reassignment are given the correct keyword.
+
+
 ## Dealing with Asynchrony: Callbacks
 
 So most instructions we use when programming in any language tend to be synchronous, that is:
