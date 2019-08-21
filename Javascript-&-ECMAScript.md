@@ -126,6 +126,83 @@ console.log(obj.name) // Prints Jeff
 
 As a rule of thumb, unless you have a very good reason to, you should always avoid using `var` to declare your variables. Everything you declare should initially be a `const` and if you find the need to modify it, then change that to a `let`. This will ensure that only things that require a reassignment are given the correct keyword.
 
+## Arrow functions `() => {}`
+
+Arrow functions were introduced in ES6 and represent a different way to write functions. Just as their siblings, regular functions declared with the `function` keyboard, they are *first-class citizens*. That means that they can are treated just like any other variable: they can be assigned, passed as a parameter and be the result of a function.
+
+They are generally considered simply *syntax sugar* for function, since they save you the need to write the keyword `function`, but they have a few differences that are important to have in mind.
+
+First, let's see how you declare one. Arrow functions are declared (in their general form) by the syntax `() => {}` where the parameters are passed within the parenthesis `()` and the body of the function is written within the curly braces `{}`. They can be used anywhere where you would normally write a function.
+
+Example:
+```javascript
+function foo(arg1) {
+  console.log(arg1)
+}
+
+let bar = (arg1) => {
+  console.log(arg1)
+}
+
+foo(7) // Prints 7
+bar(7) // Prints 7 
+```
+
+Arrow functions are always declared *anonymous*. This means that they do not need a name attached to them in order to be declared, regular functions declared with `function` can either be anonymous (such as those used in callbacks) or named (like in the example above). Notice that you can still name an arrow function by assigning it to a variable.
+
+There are some interesting forms of arrow functions which allow for even more syntactic sugar to be used.
+
+If your arrow function doesn't have its body enclosed with curly braces `{}` then it will only accept a single line which will be used as its return statement.
+
+```javascript
+let foo = () => 'This will be returned by this arrow function'
+console.log(foo()) //Prints This will be returned by this arrow function
+```
+
+If your arrow function only has a single parameter, then you can omit the parenthesis `()`.
+
+```javascript
+let foo = arg1 => {
+  console.log(arg1)
+}
+foo(7) // Prints 7
+```
+
+### The problem of `this`
+
+The most striking difference between arrow functions and regular functions is their behavior with the `this` keyword.
+
+`this` is a keyword that in the context of regular functions usually refers to the *caller* of the function. This means that whenever we call a function, the object that is making the call is implicitly being passed.
+
+```javascript
+const obj = {
+  'name': 'John'
+  'number': 123,
+  'foo': function() {
+    console.log(this.name)
+  }
+}
+obj.foo() // Prints John, since the caller of the function is obj.
+```
+
+However when you use `this` inside an arrow function, `this` will **always** refer to the *owner* of the arrow function, that is: the object or scope in which the arrow function was declared.
+
+```javascript
+let name = 'Jeffrey'
+let foo = () => {
+  console.log(this.name)
+}
+
+let obj = {
+  'name': 'John',
+  'foo': foo
+}
+
+obj.foo() // Prints Jeffrey
+```
+
+In general, unless you're going to be using the `this` keyword or things that depend on `this` you can use arrow functions without a care. Only when you need to use `this` you have to be careful with what you want to use.
+ 
 
 ## Dealing with Asynchrony: Callbacks
 
