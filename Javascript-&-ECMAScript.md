@@ -280,6 +280,150 @@ a.forEach((elem, index, arr) => {
 
 ### Operators
 
+ECMAScript (and Javascript) define a lot of operator which you've probably seen in a lot of different languages. It has arithmetic, bitwise, logical, conditional, [], etc. And those work pretty much exactly as any other place, however there are a few operators that require special attention due to their different behavior or usefulness.
+
+#### Equality and Javascript
+
+Javascript has a strange relationship with equality, since javascript is an interpreted language most expressions are evaluated at the moment and Javascript in general tries "its best" to make expressions work. This usually is what we want but when it comes to equality not so much.
+
+Consider the following (and not so original) example:
+
+```javascript
+console.log('8' == 8)
+```
+
+What do you think it prints out? Anyone with a background in typed languages would probably something along the lines of: "Int and Char (or String) are not the same so of course it will return false!", however you would be wrong (in Javascript). Javascript tries its best to evaluate this expression and reaches the conclusion that the *value* of `'8'` and `8` must be the same, since one can be converted into the other and be the same. Thus the result of that expression is `true`.
+
+It is because of this reason that Javascript provides with 2 special operators: `===` and `!==`. These check that both the value of the expression **and their type** are the same. 
+
+```javascript
+console.log('8' === 8)
+// Prints false
+```
+
+Please be mindful when using equality operators!
+
+#### `in`
+
+Perhaps not so important, but good to know is the `in` operator which allows you to check if a certain element exist within a list or if an object has a certain property (with a few caveats).
+
+```javascript
+let a = [1, 2, 3]
+console.log(1 in a) // Prints true
+console.log(4 in a) // Prints false
+
+let b = {
+  'name': 'John'
+}
+
+console.log('name' in b) // Prints true
+console.log('foo' in b) // Prints false
+```
+
+In the case of lists `in` works pretty much as expected, but in the case of objects one must be careful when checking properties with this operator since it will try to look for the property along the entire **prototype chain** which is used for inheritance in objects in Javascript (you can learn more about the prototype chain and the inheritance chain in the [following link](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Inheritance_and_the_prototype_chain)).
+
+As a personal recommendation, try to avoid using `in` to check for properties in an object (unless you have a good reason of course) and try to use the `hasOwnProperty` method defined for objects.
+
+```javascript
+let b = {
+  'name': 'John'
+}
+console.log(b.hasOwnProperty('name')) // Prints true
+```
+
+#### `...` spread operator
+
+Ah, here it is. One of my favorites: the spread operator.
+
+This unassuming operator which is represented by an "ellipsis" (`...`), is used to "spread" the contents of a list or array, you can think of spreading as essentially taking away the outermost `[` and `]` of an array but leaving their contents intact.
+
+This has 2 particularly useful applications: Passing lists of arguments and concatenating arrays.
+
+Let's see how we can use this operator for these purposes:
+
+```javascript
+let foo = (a, b, c) => {
+  console.log(a, b, c)
+}
+
+let arr = [1, 2, 3]
+foo(...arr) //Prints (1, 2, 3)
+```
+
+Here we created an arrow function (`foo`) which receives 3 parameters and prints them. Next we created our array `arr` of 3 numbers. Normally we wouldn't be able to pass this array to our `foo` function since it expects 3 parameters and we only have `arr`. We would have to do something like:
+
+```javascript
+foo(arr[0], arr[1], arr[2])
+```
+
+Which isn't very readable, however with the spread operator, we have taken this array an *spread* it over the parameters, allowing us to use the array as a list of parameters!
+
+Let's see how we can concatenate arrays using this operator:
+
+```javascript
+let a = [1, 2 ,3]
+let b = ['a', 'b', 'c']
+let c = ['John', ...a, 'Duck', ...b]
+console.log(c) //Prints ['John', 1, 2, 3, 'Duck', 'a', 'b', 'c']
+```
+Both `a` and `b` are 2 arrays with their respective elements. Here we created a new array `c` with a few values of its own ('John' and 'Duck') but also with the contents of both `a` and `b` *spread out* into the contents of `c`. Again, you can of it as taking the outermost `[]` of each array and putting the contents in there.
+
+However if this was all there was to it I wouldn't love the spread operator the way I do. No, there is one additional use case which was introduced in ES2018 (That's ES9) which *made* this operator for me.
+
+You can use `...` with objects!
+
+This means we can use the previous example of concatenating arrays with the spread operator and apply it with objects! Just that instead of concatenating elements, we will be concatenating properties.
+
+```javascript
+let foo = {
+  'name': 'John',
+  'number': 123
+}
+
+let bar = {
+  'color': 'red',
+  'alive': true
+}
+
+let baz = {
+  ...foo,
+  ...bar
+}
+console.log(baz)
+/* Prints {
+  'name': 'John',
+  'number': 123,
+  'color': red,
+  'alive': true
+} */
+```
+
+Now, some of you might have noticed something already. What happens if a property's key is repeated? Which value will then be assigned to that key? The answer is: **The latest assignment of that property's key will be the final value.**
+
+This property then allows for a very interesting (and useful) application of this operator: We can update multiple properties of an object at the same while leaving all the other ones intact!
+
+```javascript
+let state = {
+  'foo': 3,
+  'bar': 'hello',
+  'baz': true
+}
+
+state = {
+  ...state,
+  'bar': 'bye',
+  'foo': 7
+}
+
+console.log(state)
+/* Prints {
+  'foo': 7,
+  'bar': 'bye',
+  'baz': true
+} */
+```
+
+This is particularly useful in cases where you must update an object which represents a state or return a new state based on a previous one (Like in Redux!).
 
 
 ## Dealing with Asynchrony: Callbacks
