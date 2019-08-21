@@ -202,6 +202,32 @@ obj.foo() // Prints Jeffrey
 ```
 
 In general, unless you're going to be using the `this` keyword or things that depend on `this` you can use arrow functions without a care. Only when you need to use `this` you have to be careful with what you want to use.
+
+## Useful methods and operators
+
+### Arrays
+
+ES comes packed with useful methods for arrays which we can take advantage of, a complete reference list can be found at the [following link](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array) but here are a couple that I've found particularly useful:
+
+#### `map`
+
+`map` is a method which takes an existing array, applies a function over every element of it and returns it as a new array. If the function applied over the elements does not return a value, then it will be replaced with an `undefined`.
+
+```javascript
+let a = [1,2,3]
+b = a.map( x => 2 * x)
+console.log(b) // Prints [2,4,6]
+```
+
+#### `filter`
+
+`filter` is a method which takes an existing array, applies a function over every element which must return a boolean (or it will be evaluated to `false`) and then returns a new array with all the elements for which the function evaluated with `true`.
+
+```javascript
+let a = [1,2,3]
+b = a.filter( x => x > 2)
+console.log(b) // Prints [3]
+```
  
 
 ## Dealing with Asynchrony: Callbacks
