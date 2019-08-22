@@ -777,6 +777,46 @@ service.promiseServerA()
   })
 ```
 
+## `async` and `await`
+Since ES8, we have yet another way of describing asynchronous operations defined by the keywords `async` and `await`.
+
+### `async`
+`async` is used as a modifier for a function, be it a regular or arrow function. When applied it indicates 2 things:
+
+1. The function will perform an asynchronous operation, therefore it will not wait for the completion of its code block to return, instead it will simply return a `Promise` which will resolve once its execution finishes.
+2. The code block that makes the function's definition can now use the `await` keyword
+
+The first point doesn't mean that the function must end with a `return` statement with a promise. It simply means that it will be wrapped inside a promise. The second point implies that you **cannot** use `await` outside of a function with `async` otherwise you will get a syntax error.
+
+`await` is a keyword that is next to expressions (generally promises) which indicates that it will **not** proceed to the next instruction until the expression that its next to has resolved. `await` next to anything that isn't a promise returns immediately (as expected) but when used next to a promise it *awaits* its result and returns it (whether if it resolved or threw an error).
+
+As an example, let's imagine we have 2 functions that return promises `service.promiseA` and `service.promiseB`. These perform asynchronous operations. We can now write an async function like the following one.
+
+```javascript
+async function getAsync(service) {
+  let resultA, resultB
+  try {
+    resultA = await service.promiseA
+    resultB = await service.promiseB
+  }
+  catch(err) {
+    console.log(err)
+  }
+  return [resultA, resultB]
+}
+
+getAsync(service)
+  .then((results) => {
+    let [resultA, resultB] = results
+    // Do things with results
+  })
+```
+
+Notice that if a promise resolves correctly in an `await` then it will simply return the value, but if it fails then it will throw an error. If we want to, we can `try` to `catch` that error and do something with them.
+
+If you wish to know more about `async` and `await` I recommend the [following reading](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function)
+
+
 
 
 
