@@ -280,11 +280,11 @@ a.forEach((elem, index, arr) => {
 
 ### Operators
 
-ECMAScript (and Javascript) define a lot of operator which you've probably seen in a lot of different languages. It has arithmetic, bitwise, logical, conditional, [], etc. And those work pretty much exactly as any other place, however there are a few operators that require special attention due to their different behavior or usefulness.
+ECMAScript (and Javascript) define a lot of operators which you've probably seen in a lot of different languages. It has arithmetic, bitwise, logical, conditional, [], etc. And those work pretty much exactly as any other place, however there are a few operators that require special attention due to their different behavior or usefulness.
 
 #### Equality and Javascript
 
-Javascript has a strange relationship with equality, since javascript is an interpreted language most expressions are evaluated at the moment and Javascript in general tries "its best" to make expressions work. This usually is what we want but when it comes to equality not so much.
+Javascript has a strange relationship with equality, since Javascript is an interpreted language most expressions are evaluated at the moment and Javascript in general tries "its best" to make expressions work. This usually is what we want but when it comes to equality, not so much.
 
 Consider the following (and not so original) example:
 
