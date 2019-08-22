@@ -425,6 +425,134 @@ console.log(state)
 
 This is particularly useful in cases where you must update an object which represents a state or return a new state based on a previous one (Like in Redux!).
 
+## Classes and Modules
+
+### Classes
+
+To keep it short, Javascript has classes since ES6 and they work pretty much the same as classes in other languages.
+
+You can declare a class:
+```javascript
+class Example {
+  constructor(title) {
+    this.title = title
+  }
+}
+let example = new Example('Hey')
+```
+
+And extend them:
+```javascript
+class DetailedExample extends Example {
+  constructor(title, description) {
+    super(title)
+    this.description = description
+  }
+}
+```
+
+You can also have methods and static methods:
+```javascript
+class AnotherExample {
+  constructor(title) {
+    this.title = title
+  }
+  
+  output() {
+    console.log(this.title)
+  }
+
+  static log() {
+    console.log('AnotherExample')
+  }
+}
+```
+
+MDN has excellent documentation on how classes work in the [following link](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes).
+
+### Modules
+
+We can't keep all of our code in a single place, that'd be chaotic, so we separate it in many different containers or *modules*. Javascript (since ES6) provides support for this. The basics boil down to 2 keywords `export` and `import`.
+
+`export` allows you to define which things a certain JS file will make available to the rest of the world. Anything can be exported: variables, functions, classes, you name it. You can give names to the things you export and they can even be different than the ones you used to define them with the keyword `as`.
+
+```javascript
+
+let foo = 3
+
+let bar = () => { 'Ha ha' }
+
+class Dummy {
+  constructor() {
+  }
+}
+
+export { foo, bar as baz, Dummy }
+```
+
+When you want to use the stuff you exported in another file, you `import` it. Keep imports at the top of your file (and hopefully in order). Same as with `export` you can import anything and you can give a different name to the things you import than the one they were exported with.
+
+Imports in general follow the syntax: 
+```javascript
+import { list, of, stuff, to, import } from 'a/valid/path/to/a/file.js'
+```
+
+You can also use a relative path, same as with most path schemes: `.` is the current directory/level and `..` is the previous one.
+
+```javascript
+import {foo as myFoo, baz, Dummy} from '../example.js'
+```
+
+There are also `default` exports and imports. A default export, is what will get exported when someone uses `import` without specifying a thing to import (without the `{}`). These are particularly useful for exporting classes.
+
+```javascript
+// File A
+class Test {
+  constructor() {}
+}
+
+export default Test
+
+// File B
+import SomeClass from './fileA.js'
+```
+
+Once again, MDN provides excellent documentation on the many different features of modules in Javascript, which you can find in the [following link](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules).
+
+#### A note about Node.js
+
+When using modules with projects that use Node (such as React), you can also import folders instead of just files. When this is done, a lookup will begin inside the folder to determine what to import. First a file named `package.json` will be searched and then a file named `index.js`. If no such files are found then you cannot import a folder.
+
+This is particularly useful for structuring imports, as you can simply define the default exports in an `index.js` file for a certain folder as the default exports of the other files that you do want to expose.
+
+If a folder structure was:
+```
+ModuleA
+  index.js
+  fileA.js
+  fileB.js
+  fileC.js
+```
+
+And each file had their own default exports, then you could simply define your `index.js` as:
+
+```javascript
+import fileA from './fileA.js'
+import fileB from './fileB.js'
+import fileC from './fileC.js'
+
+export default {
+  fileA,
+  fileB,
+  fileC
+}
+```
+
+Importing that file would then give you an object which has all the exports of the others, acting effectively as a sort of *container*.
+
+*Note: Since ES6, if you define the property of an object as a variable without a key, then the key of the property will be the name of that variable. That means that the object exported by `index.js` has 3 keys named `fileA`, `fileB` and `fileC`.
+
+
 
 ## Dealing with Asynchrony: Callbacks
 
