@@ -16,9 +16,9 @@ This wiki will not teach you how to program in Javascript from zero, since there
 
 ## TODO:
 
-[x] Javascript
-[] React
-[] Redux
-[] Design
-[] Styling
-[] Curing
+- [x] Javascript
+- [ ] React
+- [ ] Redux
+- [ ] Design
+- [ ] Styling
+- [ ] Curing
